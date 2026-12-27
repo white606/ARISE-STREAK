@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f6fa">
+<meta name="description" content="ARISE STREAK — build consistency, one day at a time.">
+<title>ARISE STREAK</title>
+<style>
+:root{color-scheme:light;--bg:#f4f5f9;--card:#fff;--ink:#171923;--muted:#858b9b;--line:#eceef3;--blue:#536dfe;--blue2:#8294ff;--green:#159b72;--red:#e36a75;--shadow:0 14px 40px rgba(24,32,66,.07)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#e5eaff 0,transparent 48%),var(--bg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);min-height:100vh;padding:26px 16px 40px}
+button,input{font:inherit}.app{max-width:520px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 24px}.brand{font-size:13px;font-weight:850;letter-spacing:2.8px}.brand span{color:var(--blue)}.today{font-size:12px;color:var(--muted);font-weight:600}
+.card{background:var(--card);border:1px solid rgba(230,232,240,.8);border-radius:26px;padding:23px;box-shadow:var(--shadow);margin-bottom:15px}
+.name-row{display:flex;align-items:center;gap:10px}.name-input{border:0;outline:0;background:transparent;font-size:19px;font-weight:750;color:var(--ink);width:100%;min-width:0}.edit{border:0;background:#f2f4fa;color:#7b83a0;border-radius:10px;padding:8px;cursor:pointer}
+.eyebrow{font-size:11px;letter-spacing:1.7px;font-weight:800;color:var(--muted);text-transform:uppercase;margin:22px 0 8px}.count{font-size:76px;line-height:1;font-weight:850;letter-spacing:-5px;text-align:center;margin:6px 0 2px}.count small{font-size:18px;letter-spacing:0;color:var(--muted);font-weight:650}.sub{text-align:center;color:var(--muted);font-size:13px;margin:9px 0 20px}
+.checkin{display:block;width:100%;border:0;border-radius:18px;padding:17px 16px;background:linear-gradient(135deg,var(--blue),#7588ff);color:white;font-weight:800;font-size:15px;box-shadow:0 10px 22px rgba(83,109,254,.25);cursor:pointer;transition:transform .18s,filter .18s}.checkin:active{transform:scale(.985)}.checkin.done{background:#eaf7f2;color:var(--green);box-shadow:none;cursor:default}.hint{text-align:center;color:var(--muted);font-size:11px;margin-top:12px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stat{background:#f7f8fc;border-radius:17px;padding:15px}.stat strong{display:block;font-size:23px;letter-spacing:-.8px}.stat span{font-size:11px;color:var(--muted);font-weight:650}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}.section-title h2{font-size:15px;margin:0;font-weight:800}.section-title span{font-size:11px;color:var(--muted)}
+.calendar-head,.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;text-align:center}.calendar-head{margin-bottom:9px}.calendar-head span{font-size:10px;color:#a0a5b2;font-weight:750}.day{aspect-ratio:1;border-radius:11px;display:grid;place-items:center;font-size:11px;color:#a0a5b2;background:#f7f8fb;position:relative}.day.empty{background:transparent}.day.done{background:#e7f6f0;color:#11865f;font-weight:800}.day.missed{background:#fff0f1;color:#d66b76}.day.today{outline:2px solid var(--blue);outline-offset:1px}.day.future{opacity:.42}
+.month-nav{display:flex;align-items:center;gap:10px}.month-nav button{border:0;background:#f3f5fa;border-radius:9px;width:27px;height:27px;color:#66708a;cursor:pointer}
+.milestones{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.mile{border:1px solid var(--line);border-radius:15px;padding:13px 8px;text-align:center}.mile .emoji{font-size:19px}.mile b{display:block;font-size:13px;margin:6px 0 2px}.mile small{font-size:10px;color:var(--muted)}.mile.unlocked{background:#f0f3ff;border-color:#dce2ff}.mile.unlocked small{color:var(--blue);font-weight:750}
+.progress{height:7px;background:#eef0f6;border-radius:99px;overflow:hidden;margin-top:14px}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--blue2));border-radius:99px}
+.footer{text-align:center;color:#a0a5b2;font-size:10px;letter-spacing:1.2px;margin:22px 0 4px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#202437;color:white;padding:12px 17px;border-radius:13px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;box-shadow:var(--shadow);max-width:90%;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(min-width:600px){body{padding-top:42px}.card{padding:25px}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="top"><div class="brand">ARISE <span>STREAK</span></div><div class="today" id="todayLabel"></div></header>
+<section class="card">
+ <div class="name-row"><input id="habitName" class="name-input" value="My daily promise" maxlength="32" aria-label="Streak name"><button class="edit" id="renameBtn" title="Edit name">✎</button></div>
+ <div class="eyebrow" style="text-align:center">CURRENT STREAK</div>
+ <div class="count"><span id="streakCount">0</span><small> days</small></div>
+ <p class="sub" id="statusText">Start small. Show up today.</p>
+ <button class="checkin" id="checkinBtn">✦ &nbsp; CHECK IN FOR TODAY</button>
+ <div class="hint" id="hintText">One check-in every calendar day.</div>
+ <div class="progress" aria-label="Progress to next milestone"><i id="progressBar" style="width:0%"></i></div>
+ <p class="hint" id="nextGoal" style="margin-bottom:0">Your next milestone is waiting.</p>
+</section>
+<section class="card"><div class="stats">
+ <div class="stat"><strong id="bestCount">0</strong><span>BEST STREAK</span></div>
+ <div class="stat"><strong id="totalCount">0</strong><span>TOTAL CHECK-INS</span></div>
+</div></section>
+<section class="card">
+ <div class="section-title"><h2>Your calendar</h2><div class="month-nav"><button id="prevMonth" aria-label="Previous month">‹</button><span id="monthLabel"></span><button id="nextMonth" aria-label="Next month">›</button></div></div>
+ <div class="calendar-head"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+ <div class="calendar" id="calendar"></div>
+ <div class="hint" style="margin-top:14px"> <span style="color:#159b72">●</span> Completed &nbsp; <span style="color:#e36a75">●</span> Missed &nbsp; <span style="color:#536dfe">○</span> Today</div>
+</section>
+<section class="card">
+ <div class="section-title"><h2>Milestones</h2><span>Earn them one by one</span></div>
+ <div class="milestones" id="milestones"></div>
+</section>
+<div class="footer">CONSISTENCY OVER INTENSITY · ARISE</div>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(()=>{
+const KEY='arise-streak-v1', goals=[3,7,14,21,30,90], labels=['3 DAYS','1 WEEK','2 WEEKS','21 DAYS','1 MONTH','3 MONTHS'], emojis=['🌱','⚡','🔥','🏅','💎','👑'];
+const $=id=>document.getElementById(id);
+const dateKey=d=>{const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');return y+'-'+m+'-'+day};
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const addDays=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return dateKey(d)};
+const today=dateKey(new Date());
+let data;try{data=JSON.parse(localStorage.getItem(KEY))||null}catch(e){data=null}
+if(!data)data={name:'My daily promise',startDate:null,checkins:[],best:0,viewYear:new Date().getFullYear(),viewMonth:new Date().getMonth()};
+data.checkins=[...new Set(data.checkins||[])].sort();
+function save(){localStorage.setItem(KEY,JSON.stringify(data))}
+function current(){if(!data.checkins.length)return 0;const last=data.checkins[data.checkins.length-1];if(last!==today&&last!==addDays(today,-1))return 0;let n=1,cur=last;while(data.checkins.includes(addDays(cur,-1))){cur=addDays(cur,-1);n++}return n}
+function showToast(s){$('toast').textContent=s;$('toast').classList.add('show');clearTimeout(showToast.t);showToast.t=setTimeout(()=>$('toast').classList.remove('show'),2400)}
+function render(){
+ const streak=current(),checked=data.checkins.includes(today),last=data.checkins[data.checkins.length-1];
+ $('todayLabel').textContent=new Intl.DateTimeFormat(undefined,{weekday:'short',day:'numeric',month:'short'}).format(new Date());
+ $('habitName').value=data.name;$('streakCount').textContent=streak;$('bestCount').textContent=Math.max(data.best||0,streak);$('totalCount').textContent=data.checkins.length;
+ $('statusText').textContent=checked?'You showed up today. Keep that promise.':streak?'Your consistency is adding up.':'Start small. Show up today.';
+ $('checkinBtn').classList.toggle('done',checked);$('checkinBtn').textContent=checked?'✓  COMPLETED TODAY':'✦  CHECK IN FOR TODAY';$('checkinBtn').disabled=checked;
+ $('hintText').textContent=checked?'You’ve already checked in. Come back tomorrow.':'A day is only missed after it ends.';
+ const next=goals.find(g=>g>streak);const prev=goals.filter(g=>g<=streak).pop()||0;
+ $('progressBar').style.width=(next?Math.min(100,((streak-prev)/(next-prev))*100):100)+'%';
+ $('nextGoal').textContent=next?(next-streak)+' day'+(next-streak===1?'':'s')+' to your '+labels[goals.indexOf(next)]+' milestone': 'All milestones unlocked. Keep going!';
+ renderCalendar();renderMilestones();save();
+}
+function renderCalendar(){
+ const y=data.viewYear,m=data.viewMonth,first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();
+ $('monthLabel').textContent=new Intl.DateTimeFormat(undefined,{month:'long',year:'numeric'}).format(new Date(y,m,1));
+ $('calendar').innerHTML='';
+ for(let i=0;i<first;i++){const e=document.createElement('div');e.className='day empty';$('calendar').append(e)}
+ for(let d=1;d<=days;d++){const key=dateKey(new Date(y,m,d)),el=document.createElement('div');el.className='day';el.textContent=d;
+  if(data.checkins.includes(key))el.classList.add('done');else if(key<today)el.classList.add('missed');else if(key>today)el.classList.add('future');
+  if(key===today)el.classList.add('today');$('calendar').append(el)}
+}
+function renderMilestones(){const streak=current();$('milestones').innerHTML='';goals.forEach((g,i)=>{const el=document.createElement('div');el.className='mile'+(streak>=g?' unlocked':'');el.innerHTML='<div class="emoji">'+emojis[i]+'</div><b>'+labels[i]+'</b><small>'+(streak>=g?'✓ UNLOCKED':g+' days')+'</small>';if(streak>=g){el.style.cursor='pointer';el.title='Share achievement';el.addEventListener('click',()=>share(g,labels[i]))}$('milestones').append(el)})}
+function share(g,label){const msg='I just reached '+label+' on '+data.name+' with ARISE STREAK! One day at a time. ✦';const payload={title:'ARISE STREAK achievement',text:msg};if(navigator.share)navigator.share(payload).catch(()=>{});else if(navigator.clipboard?.writeText){navigator.clipboard.writeText(msg).then(()=>showToast('Achievement text copied — share it anywhere!')).catch(()=>showToast(msg))}else showToast(msg)}
+$('checkinBtn').addEventListener('click',()=>{if(data.checkins.includes(today))return;const last=data.checkins[data.checkins.length-1];if(last&&last!==addDays(today,-1)){showToast('A new streak starts today. Yesterday was missed.');}data.checkins.push(today);data.checkins.sort();if(!data.startDate)data.startDate=today;data.best=Math.max(data.best||0,current());save();render();showToast('Checked in. Keep the promise. ✦');const reached=goals.find(g=>current()===g);if(reached)setTimeout(()=>share(reached,labels[goals.indexOf(reached)]),500)});
+$('renameBtn').addEventListener('click',()=>{$('habitName').focus();$('habitName').select()});
+$('habitName').addEventListener('change',()=>{data.name=$('habitName').value.trim().slice(0,32)||'My daily promise';render()});
+$('prevMonth').addEventListener('click',()=>{data.viewMonth--;if(data.viewMonth<0){data.viewMonth=11;data.viewYear--}renderCalendar();save()});
+$('nextMonth').addEventListener('click',()=>{const d=new Date(data.viewYear,data.viewMonth+1,1);if(d>new Date(new Date().getFullYear(),new Date().getMonth(),1))return;data.viewYear=d.getFullYear();data.viewMonth=d.getMonth();renderCalendar();save()});
+render();
+})();
+</script>
+</body></html>
