@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f5f6fa">
-<meta name="description" content="ARISE STREAK — build consistency, one day at a time.">
+<meta name="description" content="ARISE STREAK — build consistency, one day at a time.">\n<link rel="manifest" href="manifest.webmanifest">\n<link rel="apple-touch-icon" href="icon.svg">
 <title>ARISE STREAK</title>
 <style>
 :root{color-scheme:light;--bg:#f4f5f9;--card:#fff;--ink:#171923;--muted:#858b9b;--line:#eceef3;--blue:#536dfe;--blue2:#8294ff;--green:#159b72;--red:#e36a75;--shadow:0 14px 40px rgba(24,32,66,.07)}
@@ -87,7 +87,7 @@ function renderCalendar(){
  $('calendar').innerHTML='';
  for(let i=0;i<first;i++){const e=document.createElement('div');e.className='day empty';$('calendar').append(e)}
  for(let d=1;d<=days;d++){const key=dateKey(new Date(y,m,d)),el=document.createElement('div');el.className='day';el.textContent=d;
-  if(data.checkins.includes(key))el.classList.add('done');else if(key<today)el.classList.add('missed');else if(key>today)el.classList.add('future');
+  if(data.checkins.includes(key))el.classList.add('done');else if(key<today && data.startDate && key>=data.startDate)el.classList.add('missed');else if(key>today)el.classList.add('future');
   if(key===today)el.classList.add('today');$('calendar').append(el)}
 }
 function renderMilestones(){const streak=current();$('milestones').innerHTML='';goals.forEach((g,i)=>{const el=document.createElement('div');el.className='mile'+(streak>=g?' unlocked':'');el.innerHTML='<div class="emoji">'+emojis[i]+'</div><b>'+labels[i]+'</b><small>'+(streak>=g?'✓ UNLOCKED':g+' days')+'</small>';if(streak>=g){el.style.cursor='pointer';el.title='Share achievement';el.addEventListener('click',()=>share(g,labels[i]))}$('milestones').append(el)})}
